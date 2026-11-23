@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penilaian Latihan Cabor Sepak Takraw - SMAN Khusus Keberbakatan Olahraga Prov. Sulsel</title>
+  <style>
+    :root {
+      /* Tema Warna Bola Sepak Takraw (Anyaman Rotan Emas, Cokelat Kayu & Terakota) */
+      --primary: #9a3412;         /* Terakota / Cokelat Anyaman Tua */
+      --primary-dark: #431407;    /* Cokelat Rotan Gelap */
+      --primary-mid: #b45309;     /* Amber Rotan Hangat */
+      --accent: #eab308;          /* Kuning Emas Rotan */
+      --accent-soft: #fef3c7;     /* Krem Anyaman Muda */
+      --success: #15803d;
+      --danger: #b91c1c;
+      --bg: #fdf8f3;              /* Latar Krem Hangat */
+      --card: #ffffff;
+      --text: #291d18;
+      --muted: #78645a;
+      --border: #e7d5c5;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= ANIMASI BOLA TAKRAW & ATLET ================= */
+    @keyframes spinTakraw {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes bounceTakraw {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(180deg); }
+    }
+
+    @keyframes spikeJump {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      45% { transform: translateY(-8px) rotate(-6deg); }
+      70% { transform: translateY(-3px) rotate(3deg); }
+    }
+
+    @keyframes ballVolley {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      45% { transform: translate(-8px, -12px) rotate(160deg); }
+      70% { transform: translate(6px, -4px) rotate(290deg); }
+    }
+
+    .takraw-spin {
+      transform-origin: center;
+      animation: spinTakraw 9s linear infinite;
+    }
+
+    .takraw-bounce {
+      animation: bounceTakraw 2.8s ease-in-out infinite;
+    }
+
+    .athlete-jump {
+      transform-origin: center;
+      animation: spikeJump 3.2s ease-in-out infinite;
+    }
+
+    .athlete-ball {
+      transform-origin: center;
+      animation: ballVolley 3.2s ease-in-out infinite;
+    }
+
+    /* ================= HALAMAN 1: LOGIN ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #b45309 0%, #7c2d12 45%, #431407 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pola anyaman halus di latar login */
+    .login-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(234, 179, 8, 0.05) 0px,
+        rgba(234, 179, 8, 0.05) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+      pointer-events: none;
+    }
+
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 430px;
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: 0 24px 48px rgba(41, 20, 8, 0.45);
+      border-top: 6px solid var(--accent);
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid #fcd34d;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-header h1 {
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .login-header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
+    }
+
+    .login-error {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* ================= STICKY HEADER UTAMA ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-mid) 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(67, 20, 7, 0.25);
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-anim-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .school-badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.22);
+      color: #fef08a;
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    header h1 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    header p {
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 14px 80px;
+    }
+
+    /* ================= KARTU TIM PELATIH & PENDAMPING ================= */
+    .staff-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-mid);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(120, 53, 15, 0.05);
+    }
+
+    .staff-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .staff-role-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-mid);
+      letter-spacing: 0.4px;
+    }
+
+    .staff-name-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .staff-sub-val {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ================= HALAMAN 2: PILIH SHEET ================= */
+    .sheet-picker-header {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sheet-picker-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .sheet-picker-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .sheet-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary-mid);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(120, 53, 15, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sheet-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 22px rgba(154, 52, 18, 0.14);
+    }
+
+    .sheet-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sheet-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .sheet-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ================= HALAMAN 3: PENILAIAN ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(120, 53, 15, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 150px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    select, input[type="text"], input[type="number"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary-mid);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    /* ================= TABEL STICKY HEADER & STICKY NAMA ================= */
+    .table-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(120, 53, 15, 0.06);
+    }
+
+    .table-info-bar {
+      padding: 14px 18px;
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-info-bar h2 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .sub-cabor-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .periode-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .table-scroll-container {
+      width: 100%;
+      max-height: 66vh;
+      overflow: auto;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 880px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fde68a;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 12px 10px;
+      border-bottom: 2px solid #d97706;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    thead th.text-left {
+      text-align: left;
+    }
+
+    .col-nama {
+      position: sticky;
+      left: 0;
+      min-width: 195px;
+      max-width: 240px;
+      background-color: #ffffff;
+      box-shadow: 3px 0 6px -2px rgba(67, 20, 7, 0.14);
+      border-right: 1px solid var(--border);
+    }
+
+    thead th.col-nama {
+      z-index: 30;
+      background-color: #fde68a;
+    }
+
+    tbody td.col-nama {
+      z-index: 10;
+    }
+
+    tbody tr {
+      background-color: #ffffff;
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover td {
+      background-color: #fffbeb;
+    }
+
+    tbody tr.modified td {
+      background-color: #fef3c7;
+    }
+
+    td {
+      padding: 10px;
+      font-size: 0.9rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #f1e5d8;
+    }
+
+    td.center {
+      text-align: center;
+    }
+
+    .student-name {
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    .student-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-kelas {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .score-input {
+      width: 76px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 8px 4px;
+      border: 1.5px solid #d6c3b1;
+      border-radius: 8px;
+    }
+
+    .score-input:focus {
+      border-color: var(--primary-mid);
+      background: #fffbeb;
+    }
+
+    .final-score {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+    }
+
+    .predikat {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pred-a { background: #dcfce7; color: #166534; }
+    .pred-b { background: #fef3c7; color: #92400e; }
+    .pred-c { background: #ffedd5; color: #9a3412; }
+    .pred-d { background: #fee2e2; color: #991b1b; }
+    .pred-empty { background: #f5ebe0; color: #78645a; }
+
+    /* Responsif Khusus Layar HP */
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 14px;
+      }
+      header h1 {
+        font-size: 1.05rem;
+      }
+      header p {
+        font-size: 0.78rem;
+      }
+      .header-anim-box {
+        padding: 4px 6px;
+      }
+      .header-anim-box svg {
+        width: 44px;
+        height: 36px;
+      }
+      .col-nama {
+        min-width: 155px;
+        max-width: 175px;
+      }
+      .student-name {
+        font-size: 0.82rem;
+      }
+      .student-sub {
+        font-size: 0.68rem;
+      }
+      .score-input {
+        width: 68px;
+        padding: 7px 4px;
+        font-size: 0.92rem;
+      }
+      .table-scroll-container {
+        max-height: 60vh;
+      }
+      .toolbar .btn {
+        flex: 1;
+      }
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      margin: 0 auto;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 1000;
+      display: none;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 20, 8, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      border-top: 5px solid var(--accent);
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .modal .field {
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1: LOGIN ==================== -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <!-- Ilustrasi Animasi Atlet Salto & Bola Takraw Anyaman Rotan -->
+        <div class="login-illustration">
+          <svg width="150" height="76" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Animasi Atlet Sepak Takraw dan Bola Takraw">
+            <!-- Bayangan Lapangan -->
+            <ellipse cx="90" cy="83" rx="68" ry="5" fill="#fed7aa" />
+            <!-- Net Takraw -->
+            <line x1="145" y1="36" x2="145" y2="82" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="145" y1="40" x2="170" y2="40" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" />
+            <line x1="145" y1="48" x2="170" y2="48" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2" />
+
+            <!-- Atlet Melakukan Tendangan Salto (Sunback Spike) -->
+            <g class="athlete-jump">
+              <!-- Kepala -->
+              <circle cx="52" cy="54" r="7.5" fill="#9a3412" />
+              <!-- Badan melengkung di udara -->
+              <path d="M58 51 Q76 42 92 48" stroke="#b45309" stroke-width="8" stroke-linecap="round" />
+              <!-- Tangan penyeimbang -->
+              <path d="M64 49 L52 67" stroke="#9a3412" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M70 47 L82 63" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Kaki tumpu ditekuk -->
+              <path d="M92 48 L104 60 L96 72" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Kaki smash mengayun tinggi ke atas -->
+              <path d="M92 48 L106 32 L118 18" stroke="#9a3412" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Bola Takraw Anyaman Rotan Berputar -->
+            <g class="athlete-ball">
+              <g transform="translate(128, 18)">
+                <g class="takraw-spin">
+                  <circle cx="0" cy="0" r="13" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+                  <!-- Garis Anyaman Rotan Bola Takraw -->
+                  <path d="M-11 -6 Q0 0 11 -6" stroke="#78350f" stroke-width="1.8" fill="none" />
+                  <path d="M-11 6 Q0 0 11 6" stroke="#78350f" stroke-width="1.8" fill="none" />
+                  <path d="M-6 -11 Q0 0 -6 11" stroke="#92400e" stroke-width="1.8" fill="none" />
+                  <path d="M6 -11 Q0 0 6 11" stroke="#92400e" stroke-width="1.8" fill="none" />
+                  <circle cx="0" cy="0" r="3.5" fill="#fef3c7" stroke="#78350f" stroke-width="1.2" />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <span class="login-badge">PEMPROV SULAWESI SELATAN</span>
+        <h1>SMAN Khusus Keberbakatan Olahraga</h1>
+        <p>Sistem Penilaian Latihan Cabor Sepak Takraw</p>
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Contoh: Harjuanta Hamid" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password Anda" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">
+          Masuk ke Sistem
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== AREA APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+  <div id="appWrapper" class="hidden">
+    <!-- HEADER TETAP DI ATAS (STICKY) -->
+    <header>
+      <div class="header-inner">
+        <div class="header-brand">
+          <!-- Ikon Animasi Atlet & Bola Takraw di Header -->
+          <div class="header-anim-box" title="Cabang Olahraga Sepak Takraw">
+            <svg width="58" height="44" viewBox="0 0 90 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Atlet Tendang Salto -->
+              <g class="athlete-jump">
+                <circle cx="20" cy="40" r="5.5" fill="#fde047" />
+                <path d="M25 38 Q38 31 48 36" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" />
+                <path d="M29 37 L21 50" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M48 36 L56 46 L50 56" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M48 36 L58 23 L66 13" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <!-- Bola Takraw Rotan Berputar -->
+              <g class="athlete-ball">
+                <g transform="translate(74, 15)">
+                  <g class="takraw-spin">
+                    <circle cx="0" cy="0" r="10.5" fill="#fbbf24" stroke="#431407" stroke-width="1.8" />
+                    <path d="M-9 -5 Q0 0 9 -5" stroke="#78350f" stroke-width="1.5" fill="none" />
+                    <path d="M-9 5 Q0 0 9 5" stroke="#78350f" stroke-width="1.5" fill="none" />
+                    <path d="M-5 -9 Q0 0 -5 9" stroke="#78350f" stroke-width="1.5" fill="none" />
+                    <path d="M5 -9 Q0 0 5 9" stroke="#78350f" stroke-width="1.5" fill="none" />
+                    <circle cx="0" cy="0" r="2.8" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <span class="school-badge">PEMERINTAH PROVINSI SULAWESI SELATAN</span>
+            <h1>SMAN Khusus Keberbakatan Olahraga (SKO)</h1>
+            <p>Penilaian Hasil Latihan Cabang Olahraga Sepak Takraw</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="user-pill" id="userBadge">&#128100; Pelatih</span>
+          <button id="btnBackToSheets" class="btn btn-outline hidden" style="background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(253,224,71,0.55);" onclick="showSheetSelector()">
+            &#9776; Pilih Sheet
+          </button>
+          <button class="btn btn-danger" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- INFO PELATIH YANG LOGIN & GURU PENDAMPING CABOR -->
+      <div class="staff-banner">
+        <div class="staff-item">
+          <span class="staff-role-label">Pelatih / Petugas Login</span>
+          <span class="staff-name-val" id="loggedCoachName">-</span>
+          <span class="staff-sub-val" id="loggedCoachRole">-</span>
+        </div>
+        <div class="staff-item">
+          <span class="staff-role-label">Guru Pendamping Cabang Olahraga</span>
+          <span class="staff-name-val" id="guruPendampingList">Memuat data...</span>
+          <span class="staff-sub-val" id="timPelatihSub">Tim Pembina Cabor</span>
+        </div>
+      </div>
+
+      <!-- ==================== HALAMAN 2: PILIH SHEET ==================== -->
+      <section id="sheetSelectorView">
+        <div class="sheet-picker-header">
+          <div>
+            <h2>Pilih Lembar Penilaian (Sheet)</h2>
+            <p>Pilih tahun pelajaran / semester yang ingin dibuka untuk melihat atau menginput nilai latihan.</p>
+          </div>
+        </div>
+
+        <div id="sheetGrid" class="sheet-grid">
+          <div class="empty-state" style="grid-column: 1 / -1;">Memuat daftar sheet dari Google Spreadsheet...</div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN 3: PENILAIAN SHEET TERPILIH ==================== -->
+      <section id="assessmentView" class="hidden">
+        <!-- Ringkasan Statistik -->
+        <div class="stats-grid">
+          <div class="stat-box" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div>
+              <div class="stat-label">Cabang Olahraga</div>
+              <div class="stat-value" id="statCabor" style="font-size: 1.2rem;">-</div>
+            </div>
+            <!-- Mini Bola Takraw Animasi -->
+            <div class="takraw-bounce" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+                <path d="M5 12 Q18 18 31 12" stroke="#78350f" stroke-width="1.8" fill="none" />
+                <path d="M5 24 Q18 18 31 24" stroke="#78350f" stroke-width="1.8" fill="none" />
+                <path d="M12 5 Q18 18 12 31" stroke="#92400e" stroke-width="1.8" fill="none" />
+                <path d="M24 5 Q18 18 24 31" stroke="#92400e" stroke-width="1.8" fill="none" />
+                <circle cx="18" cy="18" r="3.5" fill="#fef3c7" stroke="#78350f" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Atlet / Siswa</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sudah Dinilai</div>
+            <div class="stat-value" id="statDinilai" style="color: var(--success);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Rata-Rata Nilai</div>
+            <div class="stat-value" id="statRata">0.0</div>
+          </div>
+        </div>
+
+        <!-- Filter & Tombol Aksi -->
+        <div class="toolbar">
+          <div class="filter-group">
+            <div class="field">
+              <label for="sheetSelect">Sheet Aktif</label>
+              <select id="sheetSelect" onchange="switchSheetFromDropdown(this.value)">
+                <option value="">Memuat sheet...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="kelasFilter">Filter Kelas</label>
+              <select id="kelasFilter" onchange="renderTable()">
+                <option value="ALL">Semua Kelas</option>
+              </select>
+            </div>
+
+            <div class="field" style="flex: 1; min-width: 190px;">
+              <label for="searchInput">Cari Nama / NIS / NISN</label>
+              <input type="text" id="searchInput" placeholder="Ketik nama siswa atau NIS..." oninput="renderTable()" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; width: auto;">
+            <button class="btn btn-outline" onclick="loadData(currentSheet)">&#8635; Muat Ulang</button>
+            <button class="btn btn-outline" onclick="openAddModal()">+ Tambah Siswa</button>
+            <button class="btn btn-success" id="btnSaveAll" onclick="saveAllScores()" disabled>
+              &#128190; Simpan Nilai (<span id="dirtyCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Penilaian -->
+        <div class="table-card">
+          <div class="table-info-bar">
+            <div>
+              <h2 id="tableTitle">DAFTAR NILAI PESERTA DIDIK</h2>
+              <div class="sub-cabor-text" id="tableSubCabor">-</div>
+              <div class="periode-text" id="tablePeriode">Memuat data dari Google Spreadsheet...</div>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--muted);">
+              Sheet: <strong id="activeSheetBadge">-</strong> • Bobot: <strong>30% • 30% • 40%</strong>
+            </div>
+          </div>
+
+          <!-- Scroll Container dengan Sticky Header & Sticky Kolom Nama -->
+          <div class="table-scroll-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-nama text-left">Nama Peserta Didik</th>
+                  <th style="width: 55px;">No</th>
+                  <th style="width: 90px;">Kelas</th>
+                  <th style="width: 55px;">L/P</th>
+                  <th id="thKriteria1">Kontrol Bola (30%)<br><small>(0-100)</small></th>
+                  <th id="thKriteria2">Tahan Bola (30%)<br><small>(0-100)</small></th>
+                  <th id="thKriteria3">Posisi (40%)<br><small>(0-100)</small></th>
+                  <th style="width: 130px;">Total Nilai<br><small>(0-100)</small></th>
+                  <th style="width: 130px;">Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody">
+                <tr>
+                  <td colspan="9" class="empty-state">
+                    Sedang memuat data peserta didik...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Siswa -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>Tambah Peserta Didik Baru</h3>
+      <div class="field">
+        <label>Nama Lengkap Peserta Didik *</label>
+        <input type="text" id="newNama" placeholder="Contoh: MUHAMMAD RIZKY" />
+      </div>
+      <div class="field">
+        <label>Kelas *</label>
+        <input type="text" id="newKelas" placeholder="Contoh: X 5" />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <div class="field">
+          <label>NIS</label>
+          <input type="text" id="newNis" placeholder="26271594" />
+        </div>
+        <div class="field">
+          <label>NISN</label>
+          <input type="text" id="newNisn" placeholder="113249378" />
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <div class="field">
+          <label>Jenis Kelamin</label>
+          <select id="newJk">
+            <option value="L">Laki-laki (L)</option>
+            <option value="P">Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cabang Olahraga</label>
+          <input type="text" id="newCabor" value="SEPAK TAKRAW" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeAddModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSubmitStudent" onclick="submitNewStudent()">Simpan Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbTrrD-H3ZW7KsB-lsWf2zeOfAu9BvbgLvpzQ9HYXg2hNoEOlHx8ntUNir4p6rBo3x/exec';
+
+    let currentUser = null;
+    let caborStaffData = null;
+    let currentSheet = '';
+    let allStudents = [];
+    let dirtyRows = new Set();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = sessionStorage.getItem('sko_logged_user');
+      const savedStaff = sessionStorage.getItem('sko_cabor_staff');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        if (savedStaff) caborStaffData = JSON.parse(savedStaff);
+        enterApp();
+      }
+    });
+
+    // ==================== LOGIKA LOGIN & LOGOUT ====================
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const errorBox = document.getElementById('loginError');
+      const btn = document.getElementById('btnLogin');
+
+      errorBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa akun...';
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'login',
+            username: username,
+            password: password
+          })
+        });
+
+        const result = await response.json();
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Username atau password salah.');
+        }
+
+        currentUser = result.user;
+        caborStaffData = result.caborStaff || null;
+        sessionStorage.setItem('sko_logged_user', JSON.stringify(currentUser));
+        if (caborStaffData) {
+          sessionStorage.setItem('sko_cabor_staff', JSON.stringify(caborStaffData));
+        }
+        enterApp();
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Sistem';
+      }
+    }
+
+    function enterApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appWrapper').classList.remove('hidden');
+
+      document.getElementById('userBadge').innerHTML = `&#128100; ${currentUser.nama}`;
+      document.getElementById('loggedCoachName').textContent = currentUser.nama;
+      document.getElementById('loggedCoachRole').textContent = currentUser.jabatan || 'Pelatih Cabang Olahraga';
+
+      renderStaffBanner(caborStaffData);
+      showSheetSelector();
+    }
+
+    function renderStaffBanner(staff) {
+      if (!staff) return;
+      caborStaffData = staff;
+      sessionStorage.setItem('sko_cabor_staff', JSON.stringify(staff));
+
+      const pendampingNames = (staff.pendamping || []).map(p => p.nama);
+      document.getElementById('guruPendampingList').textContent =
+        pendampingNames.length > 0 ? pendampingNames.join(' & ') : '-';
+
+      const pelatihNames = (staff.pelatih || []).map(p => p.nama);
+      if (pelatihNames.length > 0) {
+        document.getElementById('timPelatihSub').textContent = 'Tim Pelatih: ' + pelatihNames.join(', ');
+      }
+    }
+
+    function handleLogout() {
+      if (dirtyRows.size > 0) {
+        const confirmExit = confirm('Ada perubahan nilai yang belum disimpan. Yakin ingin keluar?');
+        if (!confirmExit) return;
+      }
+      sessionStorage.removeItem('sko_logged_user');
+      sessionStorage.removeItem('sko_cabor_staff');
+      currentUser = null;
+      caborStaffData = null;
+      currentSheet = '';
+      allStudents = [];
+      dirtyRows.clear();
+
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('appWrapper').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    // ==================== HALAMAN PILIH SHEET ====================
+    async function showSheetSelector() {
+      if (dirtyRows.size > 0) {
+        const confirmSwitch = confirm('Ada perubahan nilai yang belum disimpan di sheet ini. Tetap pindah halaman?');
+        if (!confirmSwitch) return;
+        dirtyRows.clear();
+        updateDirtyButton();
+      }
+
+      document.getElementById('assessmentView').classList.add('hidden');
+      document.getElementById('btnBackToSheets').classList.add('hidden');
+      document.getElementById('sheetSelectorView').classList.remove('hidden');
+
+      const grid = document.getElementById('sheetGrid');
+      grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Mengambil daftar sheet dari Google Spreadsheet...</div>';
+
+      try {
+        const response = await fetch(`${SCRIPT_URL}?action=sheets`);
+        const result = await response.json();
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Gagal memuat daftar sheet.');
+        }
+
+        if (result.caborStaff) {
+          renderStaffBanner(result.caborStaff);
+        }
+
+        const sheets = result.sheets || [];
+        if (sheets.length === 0) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Tidak ada sheet penilaian ditemukan.</div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        sheets.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'sheet-card';
+          card.innerHTML = `
+            <div>
+              <span class="sheet-tag">&#9917; CABOR: ${toTitleCase(item.cabor)}</span>
+              <h3>${item.name}</h3>
+              <p>${item.periode || item.judul}</p>
+            </div>
+            <button class="btn btn-primary" onclick="openSheet('${item.name.replace(/'/g, "\\'")}')">
+              Buka & Input Nilai &rarr;
+            </button>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1; color: var(--danger);">Gagal memuat daftar sheet: ${err.message}</div>`;
+      }
+    }
+
+    function openSheet(sheetName) {
+      document.getElementById('sheetSelectorView').classList.add('hidden');
+      document.getElementById('assessmentView').classList.remove('hidden');
+      document.getElementById('btnBackToSheets').classList.remove('hidden');
+      loadData(sheetName);
+    }
+
+    function switchSheetFromDropdown(sheetName) {
+      if (dirtyRows.size > 0) {
+        const confirmSwitch = confirm('Ada perubahan nilai yang belum disimpan. Pindah sheet akan membatalkan perubahan tersebut. Lanjutkan?');
+        if (!confirmSwitch) {
+          document.getElementById('sheetSelect').value = currentSheet;
+          return;
+        }
+      }
+      loadData(sheetName);
+    }
+
+    // ==================== HALAMAN PENILAIAN SHEET ====================
+    function toTitleCase(str) {
+      if (!str) return '';
+      return str
+        .toLowerCase()
+        .split(' ')
+        .map(word => word ? word.charAt(0).toUpperCase() + word.slice(1) : '')
+        .join(' ');
+    }
+
+    async function loadData(sheetName = '') {
+      const tbody = document.getElementById('studentTableBody');
+      tbody.innerHTML = '<tr><td colspan="9" class="empty-state">Sedang mengambil data dari Google Spreadsheet...</td></tr>';
+
+      try {
+        const url = sheetName ? `${SCRIPT_URL}?sheet=${encodeURIComponent(sheetName)}` : SCRIPT_URL;
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Gagal memuat data.');
+        }
+
+        if (result.caborStaff) {
+          renderStaffBanner(result.caborStaff);
+        }
+
+        currentSheet = result.activeSheet;
+        allStudents = result.students || [];
+        dirtyRows.clear();
+        updateDirtyButton();
+
+        const sheetSelect = document.getElementById('sheetSelect');
+        sheetSelect.innerHTML = '';
+        (result.sheets || []).forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          if (name === currentSheet) opt.selected = true;
+          sheetSelect.appendChild(opt);
+        });
+
+        const meta = result.metadata || {};
+        document.getElementById('tableTitle').textContent = meta.judulUtama || 'DAFTAR NILAI PESERTA DIDIK';
+        const subCaborFull = `${meta.subJudulCabor || 'CABANG OLAHRAGA'} : ${meta.caborG4 || 'SEPAK TAKRAW'}`;
+        document.getElementById('tableSubCabor').textContent = subCaborFull;
+        document.getElementById('tablePeriode').textContent = meta.periodeSemester || '';
+        document.getElementById('activeSheetBadge').textContent = currentSheet;
+
+        const rawCabor = meta.caborG4 || 'Sepak Takraw';
+        document.getElementById('statCabor').textContent = toTitleCase(rawCabor);
+        document.getElementById('newCabor').value = rawCabor.toUpperCase();
+
+        if (meta.kriteria && meta.kriteria.length >= 3) {
+          const k1 = meta.kriteria[0].includes('%') ? meta.kriteria[0] : `${meta.kriteria[0]} (30%)`;
+          const k2 = meta.kriteria[1].includes('%') ? meta.kriteria[1] : `${meta.kriteria[1]} (30%)`;
+          const k3 = meta.kriteria[2].includes('%') ? meta.kriteria[2] : `${meta.kriteria[2]} (40%)`;
+          document.getElementById('thKriteria1').innerHTML = `${k1}<br><small>(0-100)</small>`;
+          document.getElementById('thKriteria2').innerHTML = `${k2}<br><small>(0-100)</small>`;
+          document.getElementById('thKriteria3').innerHTML = `${k3}<br><small>(0-100)</small>`;
+        }
+
+        populateKelasFilter();
+        renderTable();
+        updateStats();
+        showToast(`Sheet "${currentSheet}" berhasil dimuat.`);
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-state" style="color: var(--danger);">Gagal memuat data: ${err.message}</td></tr>`;
+        showToast('Gagal memuat data sheet.', true);
+      }
+    }
+
+    function populateKelasFilter() {
+      const kelasSelect = document.getElementById('kelasFilter');
+      const currentVal = kelasSelect.value;
+      const kelasSet = [...new Set(allStudents.map(s => s.kelas).filter(Boolean))];
+
+      kelasSelect.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      kelasSet.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = `Kelas ${k}`;
+        kelasSelect.appendChild(opt);
+      });
+
+      if (kelasSet.includes(currentVal)) {
+        kelasSelect.value = currentVal;
+      }
+    }
+
+    function calculateFinal(n1, n2, n3) {
+      if (n1 === '' && n2 === '' && n3 === '') return null;
+      const v1 = Number(n1) || 0;
+      const v2 = Number(n2) || 0;
+      const v3 = Number(n3) || 0;
+      return (v1 * 0.30) + (v2 * 0.30) + (v3 * 0.40);
+    }
+
+    function getPredikat(score) {
+      if (score === null) return { label: 'Belum Dinilai', cls: 'pred-empty' };
+      if (score >= 90) return { label: 'Sangat Baik (A)', cls: 'pred-a' };
+      if (score >= 80) return { label: 'Baik (B)', cls: 'pred-b' };
+      if (score >= 70) return { label: 'Cukup (C)', cls: 'pred-c' };
+      return { label: 'Perlu Pembinaan (D)', cls: 'pred-d' };
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('studentTableBody');
+      const kelasVal = document.getElementById('kelasFilter').value;
+      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtered = allStudents.filter(s => {
+        const matchKelas = kelasVal === 'ALL' || s.kelas === kelasVal;
+        const matchQuery = !keyword ||
+          s.nama.toLowerCase().includes(keyword) ||
+          s.nis.toLowerCase().includes(keyword) ||
+          s.nisn.toLowerCase().includes(keyword);
+        return matchKelas && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty-state">Tidak ada data peserta didik yang sesuai filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach(student => {
+        const finalVal = calculateFinal(student.nilai1, student.nilai2, student.nilai3);
+        const pred = getPredikat(finalVal);
+        const isModified = dirtyRows.has(student.rowNumber);
+
+        const tr = document.createElement('tr');
+        if (isModified) tr.classList.add('modified');
+        tr.id = `row-${student.rowNumber}`;
+
+        tr.innerHTML = `
+          <td class="col-nama">
+            <div class="student-name">${student.nama}</div>
+            <div class="student-sub">Kelas ${student.kelas} • NIS: ${student.nis || '-'}</div>
+          </td>
+          <td class="center">${student.no}</td>
+          <td class="center"><span class="badge-kelas">${student.kelas}</span></td>
+          <td class="center">${student.jk}</td>
+          <td class="center">
+            <input type="number" min="0" max="100" step="1" class="score-input"
+              value="${student.nilai1}"
+              onchange="onScoreChange(${student.rowNumber}, 'nilai1', this.value)"
+              oninput="onScoreChange(${student.rowNumber}, 'nilai1', this.value)" />
+          </td>
+          <td class="center">
+            <input type="number" min="0" max="100" step="1" class="score-input"
+              value="${student.nilai2}"
+              onchange="onScoreChange(${student.rowNumber}, 'nilai2', this.value)"
+              oninput="onScoreChange(${student.rowNumber}, 'nilai2', this.value)" />
+          </td>
+          <td class="center">
+            <input type="number" min="0" max="100" step="1" class="score-input"
+              value="${student.nilai3}"
+              onchange="onScoreChange(${student.rowNumber}, 'nilai3', this.value)"
+              oninput="onScoreChange(${student.rowNumber}, 'nilai3', this.value)" />
+          </td>
+          <td class="center final-score" id="final-${student.rowNumber}">
+            ${finalVal !== null ? finalVal.toFixed(1) : '-'}
+          </td>
+          <td class="center" id="pred-${student.rowNumber}">
+            <span class="predikat ${pred.cls}">${pred.label}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function onScoreChange(rowNumber, field, rawValue) {
+      const student = allStudents.find(s => s.rowNumber === rowNumber);
+      if (!student) return;
+
+      let val = rawValue === '' ? '' : Number(rawValue);
+      if (val !== '') {
+        if (val > 100) val = 100;
+        if (val < 0) val = 0;
+      }
+
+      student[field] = val;
+      dirtyRows.add(rowNumber);
+      updateDirtyButton();
+
+      const tr = document.getElementById(`row-${rowNumber}`);
+      if (tr) tr.classList.add('modified');
+
+      const finalVal = calculateFinal(student.nilai1, student.nilai2, student.nilai3);
+      const pred = getPredikat(finalVal);
+
+      const finalCell = document.getElementById(`final-${rowNumber}`);
+      const predCell = document.getElementById(`pred-${rowNumber}`);
+      if (finalCell) finalCell.textContent = finalVal !== null ? finalVal.toFixed(1) : '-';
+      if (predCell) predCell.innerHTML = `<span class="predikat ${pred.cls}">${pred.label}</span>`;
+
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = allStudents.length;
+      let assessedCount = 0;
+      let totalFinal = 0;
+
+      allStudents.forEach(s => {
+        const f = calculateFinal(s.nilai1, s.nilai2, s.nilai3);
+        if (f !== null) {
+          assessedCount++;
+          totalFinal += f;
+        }
+      });
+
+      document.getElementById('statDinilai').textContent = `${assessedCount} / ${allStudents.length}`;
+      document.getElementById('statRata').textContent = assessedCount > 0
+        ? (totalFinal / assessedCount).toFixed(1)
+        : '0.0';
+    }
+
+    function updateDirtyButton() {
+      const btn = document.getElementById('btnSaveAll');
+      const countSpan = document.getElementById('dirtyCount');
+      countSpan.textContent = dirtyRows.size;
+      btn.disabled = dirtyRows.size === 0;
+    }
+
+    async function saveAllScores() {
+      if (dirtyRows.size === 0) return;
+
+      const btn = document.getElementById('btnSaveAll');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan ke Google Sheets...';
+
+      const updates = Array.from(dirtyRows).map(rowNum => {
+        const s = allStudents.find(item => item.rowNumber === rowNum);
+        return {
+          rowNumber: s.rowNumber,
+          nilai1: s.nilai1,
+          nilai2: s.nilai2,
+          nilai3: s.nilai3
+        };
+      });
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveScores',
+            sheetName: currentSheet,
+            updates: updates
+          })
+        });
+
+        const result = await response.json();
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Gagal menyimpan data.');
+        }
+
+        dirtyRows.clear();
+        renderTable();
+        showToast(result.message || 'Semua nilai berhasil disimpan!');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menyimpan: ' + err.message, true);
+      } finally {
+        btn.innerHTML = `&#128190; Simpan Nilai (<span id="dirtyCount">${dirtyRows.size}</span>)`;
+        updateDirtyButton();
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').style.display = 'flex';
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').style.display = 'none';
+    }
+
+    async function submitNewStudent() {
+      const nama = document.getElementById('newNama').value.trim();
+      const kelas = document.getElementById('newKelas').value.trim();
+      if (!nama || !kelas) {
+        showToast('Nama dan Kelas wajib diisi.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitStudent');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addStudent',
+            sheetName: currentSheet,
+            nama: nama,
+            kelas: kelas,
+            nis: document.getElementById('newNis').value.trim(),
+            nisn: document.getElementById('newNisn').value.trim(),
+            jk: document.getElementById('newJk').value,
+            cabor: document.getElementById('newCabor').value.trim()
+          })
+        });
+
+        const result = await response.json();
+        if (result.status !== 'success') throw new Error(result.message);
+
+        closeAddModal();
+        document.getElementById('newNama').value = '';
+        document.getElementById('newNis').value = '';
+        document.getElementById('newNisn').value = '';
+        showToast('Siswa baru berhasil ditambahkan!');
+        await loadData(currentSheet);
+      } catch (err) {
+        showToast('Gagal menambah siswa: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Siswa';
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#b91c1c' : '#431407';
+      toast.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
