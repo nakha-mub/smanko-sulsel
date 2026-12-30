@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Daftar Hadir Mapel (DH Mapel) - SMANKO SULSEL</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo SMANKO fix (bg putih).png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background-color: #334155;
+      color: #000000;
+    }
+
+    /* ================= TOOLBAR LAYAR (TEMA cetak-dh-kegiatan.html) ================= */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0a1f5c;
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .toolbar-left h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #facc15;
+      white-space: nowrap;
+    }
+
+    .toolbar-input {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-width: 280px;
+      height: 44px;
+      line-height: 1.25;
+      resize: vertical;
+      color: #0f172a;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .toolbar-input-year {
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 72px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-select {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .btn-tool {
+      border: none;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-print { background: #16a34a; color: #fff; }
+    .btn-print:hover { background: #15803d; }
+    .btn-back { background: #ffc107; color: #000000; }
+
+    /* ================= HALAMAN KERTAS A4 LANDSCAPE (297mm x 210mm) ================= */
+    .pages-wrapper {
+      padding: 18px 0 40px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sheet-page {
+      width: 297mm;
+      height: 209mm;
+      background: #ffffff;
+      /* Margin atas lebih besar (18mm); kanan, bawah, dan kiri sama (10mm) */
+      padding: 18mm 10mm 10mm 10mm;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ================= KOP SURAT ================= */
+    .kop-surat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px double #000000;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    .kop-logo {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kop-logo img {
+      height: 100%;
+      width: auto;
+      max-width: 64px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .kop-text {
+      text-align: center;
+      flex: 1;
+      padding: 0 8px;
+      line-height: 1.15;
+    }
+
+    .kop-text .prov {
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .kop-text .dinas {
+      font-size: 9.2pt;
+      font-weight: 700;
+    }
+
+    .kop-text .sekolah {
+      font-size: 10.5pt;
+      font-weight: 800;
+    }
+
+    .kop-text .alamat {
+      font-size: 6.2pt;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    /* ================= JUDUL DOKUMEN ================= */
+    .doc-title {
+      text-align: center;
+      margin-bottom: 5px;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .doc-title h2 {
+      font-size: 10pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: pre-line;
+    }
+
+    .doc-title p {
+      font-size: 8.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-decoration: underline;
+    }
+
+    /* ================= BARIS INFO KELAS & NAMA GURU MAPEL ================= */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      font-weight: 800;
+      margin-bottom: 4px;
+      padding: 0 24px 0 42px;
+      flex-shrink: 0;
+    }
+
+    .meta-kelas {
+      text-transform: uppercase;
+    }
+
+    .meta-guru {
+      padding-right: 140px;
+    }
+
+    /* ================= TABEL DAFTAR HADIR MAPEL ================= */
+    .table-wrap {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    table.dh-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.dh-table th,
+    table.dh-table td {
+      border: 1px solid #000000;
+      font-size: 6.8pt;
+      line-height: 1.05;
+      padding: 1px 2px;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Warna header tabel biru muda sesuai gambar referensi */
+    table.dh-table th {
+      background-color: #92cddc !important;
+      color: #000000;
+      font-weight: 800;
+      text-align: center;
+      height: 15px;
+      font-size: 6.5pt;
+    }
+
+    table.dh-table tr.row-date th {
+      background-color: #daeef3 !important;
+      border-bottom: 1px dotted #000000 !important;
+      height: 13px;
+      padding: 0;
+    }
+
+    table.dh-table tr.row-month th {
+      background-color: #daeef3 !important;
+      border-top: 1px dotted #000000 !important;
+      border-bottom: 1px dotted #000000 !important;
+      height: 13px;
+      padding: 0;
+    }
+
+    table.dh-table tr.row-year th {
+      background-color: #daeef3 !important;
+      border-top: 1px dotted #000000 !important;
+      font-size: 5pt;
+      font-weight: 700;
+      height: 12px;
+      padding: 0;
+      letter-spacing: -0.2px;
+    }
+
+    table.dh-table tbody td {
+      height: 16.5px;
+    }
+
+    table.dh-table tbody tr:nth-child(even) td {
+      background-color: #f8fcfd !important;
+    }
+
+    .col-no    { width: 22px; text-align: center; }
+    .col-nis   { width: 48px; text-align: center; font-size: 6.2pt !important; }
+    .col-nisn  { width: 56px; text-align: center; font-size: 6.2pt !important; }
+    .col-nama  { width: 176px; text-align: left; padding-left: 5px !important; }
+    .col-jk    { width: 20px; text-align: center; }
+    .col-cabor { width: 62px; text-align: center; font-size: 5.8pt !important; white-space: normal !important; word-wrap: break-word; line-height: 1; }
+    .col-pert  { width: 24px; text-align: center; padding: 0 !important; font-size: 5.8pt !important; }
+    .col-ket   { width: 58px; text-align: center; }
+
+    /* ================= TANDA TANGAN (HALAMAN 2) ================= */
+    .signature-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+      padding-right: 40px;
+      font-size: 8.5pt;
+      line-height: 1.3;
+      flex-shrink: 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .sig-box {
+      width: 230px;
+    }
+
+    .sig-space {
+      height: 44px;
+    }
+
+    /* ================= LOADER ================= */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 5px solid #475569;
+      border-top-color: #ffc107;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================= MODE PRINT (A4 LANDSCAPE) ================= */
+    @page {
+      size: A4 landscape;
+      margin: 0mm;
+    }
+
+    @media print {
+      html, body {
+        width: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .print-toolbar,
+      #loading-screen {
+        display: none !important;
+      }
+      .pages-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .sheet-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 297mm !important;
+        height: 209mm !important;
+        max-height: 209mm !important;
+        padding: 18mm 10mm 10mm 10mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+      .sheet-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <div>Memuat Data Daftar Hadir Mapel...</div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="print-toolbar">
+    <div class="toolbar-left">
+      <i class="fas fa-print fa-lg" style="color:#ffc107;"></i>
+      <h1>CETAK DH MAPEL (A4 LANDSCAPE)</h1>
+      <div class="control-group">
+        <label for="input-judul"><i class="fas fa-edit"></i> Judul:</label>
+        <textarea id="input-judul" class="toolbar-input" rows="2"
+                  placeholder="Ketik judul (tekan Enter untuk baris baru)..."
+                  oninput="updateAllTitles()">DAFTAR HADIR MURID MATA PELAJARAN __________________</textarea>
+      </div>
+      <div class="control-group">
+        <label for="input-tahun"><i class="fas fa-calendar-alt"></i> Tahun:</label>
+        <input type="text" id="input-tahun" class="toolbar-input-year"
+               value="2026" maxlength="4" oninput="updateAllYears()">
+      </div>
+    </div>
+    <div class="toolbar-controls">
+      <select id="filter-kelas" class="toolbar-select" onchange="filterRenderPages()">
+        <option value="ALL">Semua Kelas (X 1 - XII 5)</option>
+        <option value="X 1">X 1</option><option value="X 2">X 2</option><option value="X 3">X 3</option><option value="X 4">X 4</option><option value="X 5">X 5</option>
+        <option value="XI 1">XI 1</option><option value="XI 2">XI 2</option><option value="XI 3">XI 3</option><option value="XI 4">XI 4</option><option value="XI 5">XI 5</option>
+        <option value="XII 1">XII 1</option><option value="XII 2">XII 2</option><option value="XII 3">XII 3</option><option value="XII 4">XII 4</option><option value="XII 5">XII 5</option>
+      </select>
+      <button class="btn-tool btn-print" onclick="window.print()">
+        <i class="fas fa-print"></i> Cetak / Simpan PDF (A4)
+      </button>
+      <button class="btn-tool btn-back" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i> Kembali
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTAINER HALAMAN CETAK -->
+  <div id="pages-container" class="pages-wrapper"></div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyONiL3tP9tLfRqz7-fY36Q-SU6i6CatYvT0fPcJvvQmq98NPd9JPXs2rk98D-xbmWe/exec';
+
+    const LOGO_KIRI = 'assets/img/Logo pemprov bg putih.png';
+    const LOGO_KANAN = 'assets/img/Logo SMANKO fix (bg putih).png';
+
+    let printPayload = null;
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function updateAllTitles() {
+      const judul = document.getElementById('input-judul').value.trim()
+        || 'DAFTAR HADIR MURID MATA PELAJARAN __________________';
+      document.querySelectorAll('.dynamic-judul').forEach(el => {
+        el.innerText = judul;
+      });
+    }
+
+    function updateAllYears() {
+      const tahun = document.getElementById('input-tahun').value.trim() || '2026';
+      document.querySelectorAll('.dynamic-year').forEach(el => {
+        el.innerText = tahun;
+      });
+    }
+
+    async function loadDhMapelData() {
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getDhKelasPrintData' })
+        });
+        const json = await response.json();
+        if (json.status === 'error') throw new Error(json.message);
+
+        printPayload = json.data;
+
+        const tapel = printPayload.general && printPayload.general.tahunPelajaran;
+        if (tapel) {
+          const yearMatch = String(tapel).match(/\d{4}/);
+          if (yearMatch) {
+            document.getElementById('input-tahun').value = yearMatch[0];
+          }
+        }
+
+        document.getElementById('loading-screen').style.display = 'none';
+        filterRenderPages();
+      } catch (err) {
+        document.getElementById('loading-screen').innerHTML = `
+          <div style="color:#fca5a5; text-align:center; padding:20px;">
+            <p style="font-size:1.1rem; margin-bottom:10px;">Gagal memuat data cetak:</p>
+            <p>${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    function buildTableHeader(yearLabel) {
+      let pertNums = '';
+      let dateCells = '';
+      let monthCells = '';
+      let yearCells = '';
+      for (let p = 1; p <= 20; p++) {
+        pertNums += `<th class="col-pert">${p}</th>`;
+        dateCells += `<th class="col-pert"></th>`;
+        monthCells += `<th class="col-pert"></th>`;
+        yearCells += `<th class="col-pert dynamic-year">${escapeHtml(yearLabel)}</th>`;
+      }
+
+      return `
+        <thead>
+          <tr>
+            <th rowspan="5" class="col-no">No</th>
+            <th rowspan="5" class="col-nis">NIS</th>
+            <th rowspan="5" class="col-nisn">NISN</th>
+            <th rowspan="5" class="col-nama" style="text-align:center;">Nama Peserta Didik</th>
+            <th rowspan="5" class="col-jk">JK</th>
+            <th rowspan="5" class="col-cabor">CABOR</th>
+            <th colspan="20">PERTEMUAN</th>
+            <th rowspan="5" class="col-ket">Keterangan</th>
+          </tr>
+          <tr>
+            ${pertNums}
+          </tr>
+          <tr class="row-date">
+            ${dateCells}
+          </tr>
+          <tr class="row-month">
+            ${monthCells}
+          </tr>
+          <tr class="row-year">
+            ${yearCells}
+          </tr>
+        </thead>
+      `;
+    }
+
+    function buildStudentRows(students, startIndex, endIndex) {
+      let rowsHtml = '';
+      let emptyPertCells = '';
+      for (let p = 1; p <= 20; p++) {
+        emptyPertCells += `<td class="col-pert"></td>`;
+      }
+
+      for (let i = startIndex; i < endIndex; i++) {
+        const st = students[i];
+        rowsHtml += `
+          <tr>
+            <td class="col-no">${i + 1}</td>
+            <td class="col-nis">${st ? escapeHtml(st.nis) : ''}</td>
+            <td class="col-nisn">${st ? escapeHtml(st.nisn) : ''}</td>
+            <td class="col-nama">${st ? escapeHtml(st.nama) : ''}</td>
+            <td class="col-jk">${st ? escapeHtml(st.jk) : ''}</td>
+            <td class="col-cabor">${st ? escapeHtml(st.cabor) : ''}</td>
+            ${emptyPertCells}
+            <td class="col-ket"></td>
+          </tr>
+        `;
+      }
+      return rowsHtml;
+    }
+
+    function renderSinglePage(clsData, general, startIndex, endIndex, includeSignature) {
+      const judul = document.getElementById('input-judul').value.trim()
+        || 'DAFTAR HADIR MURID MATA PELAJARAN __________________';
+      const semesterText = (general.semester || 'GANJIL').toUpperCase();
+      const tapelText = general.tahunPelajaran || '2026/2027';
+      const subtitleText = general.bannerSubtitle
+        ? general.bannerSubtitle.toUpperCase()
+        : `SEMESTER ${semesterText} TAHUN PELAJARAN ${tapelText}`;
+
+      const yearLabel = document.getElementById('input-tahun').value.trim() || '2026';
+
+      const signatureHtml = includeSignature ? `
+        <div class="signature-section">
+          <div class="sig-box">
+            <div>Guru Mata Pelajaran,</div>
+            <div class="sig-space"></div>
+            <div style="border-bottom: 1px solid #000; width: 210px; margin-bottom: 2px;"></div>
+            <div>NIP.</div>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="sheet-page">
+          <!-- KOP SURAT -->
+          <div class="kop-surat">
+            <div class="kop-logo">
+              <img src="${LOGO_KIRI}" alt="Logo Sulsel">
+            </div>
+            <div class="kop-text">
+              <div class="prov">PEMERINTAH PROVINSI SULAWESI SELATAN</div>
+              <div class="dinas">DINAS PENDIDIKAN</div>
+              <div class="sekolah">UPT. SMA NEGERI KHUSUS KEBERBAKATAN OLAHRAGA SULSEL</div>
+              <div class="alamat">
+                Jl. Pajjaiang Komp. GOR Sudiang Kelurahan Sudiang Raya Kecamatan Biringkanaya Kota Makassar<br>
+                Telp. 082293040925-0811428083. KP. 90241<br>
+                Laman: http://www.smankosulsel.com. email: smankosulsel2019@gmail.com
+              </div>
+            </div>
+            <div class="kop-logo">
+              <img src="${LOGO_KANAN}" alt="Logo Pendidikan">
+            </div>
+          </div>
+
+          <!-- JUDUL -->
+          <div class="doc-title">
+            <h2 class="dynamic-judul">${escapeHtml(judul)}</h2>
+            <p>${escapeHtml(subtitleText)}</p>
+          </div>
+
+          <!-- BARIS INFO KELAS & NAMA GURU MAPEL -->
+          <div class="meta-row">
+            <div class="meta-kelas">KELAS &nbsp;:&nbsp; ${escapeHtml(clsData.kelas)}</div>
+            <div class="meta-guru">Nama Guru Mata Pelajaran :</div>
+          </div>
+
+          <!-- TABEL DAFTAR HADIR MAPEL -->
+          <div class="table-wrap">
+            <table class="dh-table">
+              ${buildTableHeader(yearLabel)}
+              <tbody>
+                ${buildStudentRows(clsData.students, startIndex, endIndex)}
+              </tbody>
+            </table>
+          </div>
+
+          ${signatureHtml}
+        </div>
+      `;
+    }
+
+    function renderClassTwoPages(clsData, general) {
+      const page1 = renderSinglePage(clsData, general, 0, 24, false);
+      const page2 = renderSinglePage(clsData, general, 24, 36, true);
+      return page1 + page2;
+    }
+
+    function filterRenderPages() {
+      if (!printPayload) return;
+      const selected = document.getElementById('filter-kelas').value;
+      const container = document.getElementById('pages-container');
+
+      const filteredClasses = selected === 'ALL'
+        ? printPayload.classes
+        : printPayload.classes.filter(c => c.kelas === selected);
+
+      container.innerHTML = filteredClasses
+        .map(clsData => renderClassTwoPages(clsData, printPayload.general))
+        .join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', loadDhMapelData);
+  </script>
+</body>
+</html>
